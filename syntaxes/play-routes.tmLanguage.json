@@ -1,0 +1,108 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Play Routes",
+  "scopeName": "text.play.routes",
+  "fileTypes": ["routes"],
+  "patterns": [
+    { "include": "#swagger-block" },
+    { "include": "#comment" },
+    { "include": "#route" }
+  ],
+  "repository": {
+    "swagger-block": {
+      "begin": "^(###)\\s*$",
+      "end": "^(###)\\s*$",
+      "name": "comment.block.documentation.routes",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.comment.routes" }
+      },
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.comment.routes" }
+      },
+      "patterns": [
+        {
+          "comment": "YAML key: value lines",
+          "match": "^(\\s*#)\\s*([$'a-zA-Z][^\\s:]*)\\s*(:\\s*)(.*)",
+          "captures": {
+            "1": { "name": "punctuation.definition.comment.routes" },
+            "2": { "name": "entity.name.tag.yaml.routes" },
+            "3": { "name": "punctuation.separator.key-value.routes" },
+            "4": { "name": "string.other.yaml.routes" }
+          }
+        },
+        {
+          "comment": "Other comment lines",
+          "match": "^(\\s*#)(.*)",
+          "captures": {
+            "1": { "name": "punctuation.definition.comment.routes" },
+            "2": { "name": "comment.block.documentation.routes" }
+          }
+        }
+      ]
+    },
+    "comment": {
+      "match": "^(#.*)",
+      "captures": {
+        "1": { "name": "comment.line.number-sign.routes" }
+      }
+    },
+    "route": {
+      "begin": "^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS|->)\\s+",
+      "end": "$",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.http-method.routes" }
+      },
+      "patterns": [
+        { "include": "#path" },
+        { "include": "#controller" },
+        { "include": "#params" }
+      ]
+    },
+    "path": {
+      "begin": "(?=/)",
+      "end": "(?=\\s)",
+      "name": "string.other.path.routes",
+      "patterns": [
+        {
+          "comment": "Regex path param: $id<regex>",
+          "match": "\\$[a-zA-Z_]\\w*<[^>]*>",
+          "name": "variable.other.path-param.regex.routes"
+        },
+        {
+          "comment": "Dynamic path param: :id or *id",
+          "match": "[*:]\\w+",
+          "name": "variable.other.path-param.routes"
+        }
+      ]
+    },
+    "controller": {
+      "comment": "Matches package.ClassName.method — greedy first group captures everything up to the last dot",
+      "match": "([a-zA-Z]\\w*(?:\\.[a-zA-Z]\\w*)*)\\.([a-zA-Z]\\w*)(?=\\s*\\(|\\s*$)",
+      "captures": {
+        "1": { "name": "entity.name.type.routes" },
+        "2": { "name": "entity.name.function.routes" }
+      }
+    },
+    "params": {
+      "begin": "\\(",
+      "end": "\\)",
+      "name": "meta.params.routes",
+      "patterns": [
+        {
+          "comment": "Parameter name before colon",
+          "match": "([a-zA-Z_]\\w*)\\s*(?=:)",
+          "captures": {
+            "1": { "name": "variable.parameter.routes" }
+          }
+        },
+        {
+          "comment": "Parameter type after colon, including qualified names and generics",
+          "match": "(?<=:)\\s*([a-zA-Z][\\w.\\[\\]]*)",
+          "captures": {
+            "1": { "name": "entity.name.type.routes" }
+          }
+        }
+      ]
+    }
+  }
+}

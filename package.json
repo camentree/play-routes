@@ -1,0 +1,72 @@
+{
+  "name": "play-routes",
+  "displayName": "Play Routes",
+  "description": "Syntax highlighting, go-to-definition, and formatting for Play Framework routes files",
+  "version": "0.1.0",
+  "publisher": "camentree",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Languages"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/camentree/play-routes.git"
+  },
+  "activationEvents": [
+    "onLanguage:routes"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "routes",
+        "aliases": [
+          "Play Routes"
+        ],
+        "extensions": [
+          ".routes"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "routes",
+        "scopeName": "text.play.routes",
+        "path": "./syntaxes/play-routes.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Play Routes",
+      "properties": {
+        "playRoutes.formatting.paddingSpaces": {
+          "type": "number",
+          "default": 3,
+          "description": "Minimum number of spaces between columns when a route exceeds the fixed column width."
+        },
+        "playRoutes.formatting.methodColumnWidth": {
+          "type": "number",
+          "default": 8,
+          "description": "Fixed column width for the HTTP method (e.g. GET, POST). All methods are padded to this width."
+        },
+        "playRoutes.formatting.pathColumnWidth": {
+          "type": "number",
+          "default": 80,
+          "description": "Fixed column width for the URL path. Paths shorter than this are padded to align the controller column. Paths longer than this get minimum padding instead."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node node_modules/typescript/bin/tsc -p ./",
+    "package": "npm run compile && node node_modules/@vscode/vsce/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.0.0"
+  }
+}
